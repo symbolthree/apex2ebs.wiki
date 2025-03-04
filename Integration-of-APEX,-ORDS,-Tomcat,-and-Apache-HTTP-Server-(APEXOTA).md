@@ -42,19 +42,18 @@ The actual power of APEX is that it can integrate with other applications easily
 - Install Visual C++ Redistributable for Visual Studio 2015-2022 (runtime library for HTTP Server)
 > https://aka.ms/vs/17/release/VC_redist.x64.exe
 
-
-
-### Apache Tomcat connector 1.2.50 Win64 VS17 (mod_jk)
+~~Apache Tomcat connector 1.2.50 Win64 VS17 (mod_jk)~~
 *NO LONGER WORKS AFTER ORDS 24.4*
-> https://www.apachelounge.com/download/
-[mod_jk-1.2.50-win64-VS17.zip](https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip)
+<pre>
+https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 - Extract the file `mod_jk.so` to `C:\APEXOTA\Apache24\modules`
-
+</pre>
 
 ### OpenJDK JRE 11 Windows x86 64-bit (zip)
 > https://adoptium.net/temurin/releases/?os=windows&arch=x64&package=jre&version=11
 - OpenJDK11U-jre_x64_windows_hotspot_11.0.26_4.zip
 - Unzip the file to `C:\APEXOTA`.  Rename the folder `jdk-11.0.26+4-jre` to `JRE11`.
+
 
 <br/>
 

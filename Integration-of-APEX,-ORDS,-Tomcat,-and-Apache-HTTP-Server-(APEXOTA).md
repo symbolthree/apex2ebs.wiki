@@ -1,10 +1,3 @@
-<style type="text/css">
- span.bold-red {
-    color: red;
-    font-weight: bold;
-}
-</style>
-
 # Integration of APEX, ORDS, Tomcat, and Apache HTTP Server (APEXOTA)
 
 ## About

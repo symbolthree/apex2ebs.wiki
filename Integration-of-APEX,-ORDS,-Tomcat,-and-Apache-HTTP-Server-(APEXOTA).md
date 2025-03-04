@@ -1,5 +1,3 @@
-# Integration of APEX, ORDS, Tomcat, and Apache HTTP Server (APEXOTA)
-
 ## About
 For Oracle developers, APEX is definitely one of the most important platforms for web application development.  Using PL/SQL as main programming language, Oracle developers, who usually do not have leading-edge knowledge of fast-changing web technologies, still able to create an attractive, user-friendly, data-driven web application in a fairly short time, with very limited resources.
 

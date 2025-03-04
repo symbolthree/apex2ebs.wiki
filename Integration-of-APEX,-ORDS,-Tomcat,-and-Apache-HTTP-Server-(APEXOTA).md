@@ -1,4 +1,3 @@
-Welcome to the apex2ebs wiki!
 <style type="text/css">
  span.bold-red {
     color: red;

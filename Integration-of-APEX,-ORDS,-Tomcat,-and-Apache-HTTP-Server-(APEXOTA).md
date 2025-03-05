@@ -58,17 +58,16 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 <br/>
 
 ## Summary
-- 8 files are downloaded
+- 7 files are downloaded
     - Oracle database 23ai free edition
     - Oracle APEX 24.2
     - Oracle ORDS 24.4 
     - Apache Tomcat 9
     - Apache HTTP Server 2.4
-    - Mod-JK plugin
     - Microsoft VC17 runtime libraries
     - Java 17 JRE
 
-![image.png](/.attachments/image-d55f5c2d-f017-4a36-b010-c99c09210969.png)
+![image](https://github.com/user-attachments/assets/f2cf6176-0aa2-49d4-9fd2-dd19e4d488c6)
 
 ## Directory structure
 

@@ -108,5 +108,33 @@ The Apache2.4 service was started successfully.
 ```
 - open URL `http://localhost/apex/` and you should able to log on the APEX internal workspace again. 
 
-<hr/>
+### Configure Apache 2.4 to use SSL
+- Generate a certificate singing request for this server, and get it signed by a trusted certificate authority.
+- Change the `httpd.conf` again:
+
+```
+#Listen 80  <-- comment out
+Listen 443
+
+LoadModule ssl_module modules/mod_ssl.so
+
+<VirtualHost [outgoing ip address]:443>
+  ServerName [your server name]
+  SSLEngine on
+  SSLCertificateFile    C:/APEXOTA/apache24/conf/ssl/server.crt
+  SSLCertificateKeyFile C:/APEXOTA/apache24/conf/ssl/server.pem
+</VirtualHost>
+
+```
+
+- The Apache is `https`, but the proxy to Tomcat is `http`. So we need to add an option in `C:\APEXOTA\ords\bin\global\settings.xml`:
+
+```
+<entry key="security.externalSessionTrustedOrigins">http://[server name],https://[server name]</entry>
+```
+- Without this directive you will get `The request cannot be processed because this resource does not support Cross Origin Sharing requests`  error.
+
+- Restart Apache Server.  Change the URL to use https: https://[servername]/apex/
+
+![image](https://github.com/user-attachments/assets/cae5ecf9-28c8-407e-ad40-d80f1e2a66b1)
 

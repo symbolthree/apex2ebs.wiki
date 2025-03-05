@@ -62,7 +62,7 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
     - Microsoft VC17 runtime libraries
     - Java 17 JRE
 
-![image](https://github.com/user-attachments/assets/f2cf6176-0aa2-49d4-9fd2-dd19e4d488c6)
+![image](https://github.com/user-attachments/assets/9abf5ce5-3e45-46a2-9627-216f521b3953)
 
 ### Directory structure
 Archives are unzipped to folder APEXOTA:

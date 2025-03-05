@@ -16,16 +16,17 @@ The service 'tomcat9' has been installed.
 ```
 
 2. Modify or add the Connector block in Tomcat `server.xml` in `C:\APEXOTA\tomcat11`:
-   - Uncomment the redirect port and change to:
+   - Uncomment the redirect port and make these changes:
     <pre>
-    &lt;Connector protocol="AJP/1.3"
-               address="<span class="bold-red">127.0.0.1</span>"
-               port="8009"
-               <span class="bold-red">secretRequired="false"</span>
-               redirectPort="8443" /&gt;
+    &lt;Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+	       address="127.0.0.1"
+               maxParameterCount="1000"
+               /&gt;
     </pre>
+   - This allows only local host can access it through port 8080.  We'll redirect the tomcat traffic to be handled by Apache Server through proxy.
 
-   - Edit `server.xml` to add Context docBase for the APEX static file url alias:
+   - Edit `server.xml` to add Context docBase for the APEX static file url `/i/` alias:
     ```
         <Host name="localhost"  appBase="webapps" unpackWARs="true" autoDeploy="true">
         ...
@@ -67,32 +68,20 @@ The Apache Tomcat 9.0 tomcat9 service was stopped successfully.
 
 ### Configure Apache 2.4
 
-- Create a new file `worker.conf` in `C:\APEXOTA\Apache24\conf`
-    ```
-    workers.tomcat_home=C:/APEXOTA/Tomcat9
-    workers.java_home=C:/APEXOTA/JRE11
-    worker.list=worker1
-    
-    worker.worker1.type=ajp13
-    worker.worker1.host=127.0.0.1
-    worker.worker1.port=8009
-    ```
-
 - Change `C:\APEXOTA\Apache24\conf\httpd.conf`
     ```txt
-    ServerName xxx.yyy.zzz:80
+    ServerName xxx.yyy.zzz:80 (your server nmame)
     Define SRVROOT "C:/APEXOTA/Apache24"
     Listen 80
-    LoadModule jk_module modules/mod_jk.so
-    
-    JkWorkersFile C:/APEXOTA/Apache24/conf/worker.conf
-    JkLogFile     C:/APEXOTA/Apache24/logs/mod_jk.log
-    JkOptions     +ForwardKeySize +ForwardURICompat -ForwardDirectories
-    JkLogLevel    info
-    JkLogStampFormat "[%a %b %d %H:%M:%S %Y]"
-    
-    JkMount  /apex/*  worker1
-    
+    LoadModule proxy_module modules/mod_proxy.so
+    LoadModule proxy_http_module modules/mod_proxy_http.so
+
+    <Location "/apex/">
+      ProxyPreserveHost On
+      ProxyPass "http://127.0.0.1:8080/apex/"
+      ProxyPassReverse "http://127.0.0.1:8080/apex/"
+    </Location>
+
     Alias /i/ C:/APEXOTA/APEX/images/
     
     <Directory C:/APEXOTA/APEX/images>
@@ -117,7 +106,6 @@ C:\APEXOTA\apache24\bin>net start Apache2.4
 The Apache2.4 service is starting.
 The Apache2.4 service was started successfully.
 ```
-
 - open URL `http://localhost/apex/` and you should able to log on the APEX internal workspace again. 
 
 <hr/>

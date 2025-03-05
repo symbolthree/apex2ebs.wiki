@@ -15,8 +15,6 @@ The actual power of APEX is that it can integrate with other applications easily
 
 ## Download Required Components
 
-### Oracle Database
-
 ### Oracle Database 23ai Edition for Windows x64 (WINDOWS.X64_237000_free.zip)
 > [Get Started with Oracle Database 23ai](https://www.oracle.com/database/free/get-started/)
 
@@ -54,9 +52,7 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 - OpenJDK11U-jre_x64_windows_hotspot_11.0.26_4.zip
 - Unzip the file to `C:\APEXOTA`.  Rename the folder `jdk-11.0.26+4-jre` to `JRE11`.
 
-<br/>
-
-## Summary
+### Summary
 - 7 files are downloaded
     - Oracle database 23ai free edition
     - Oracle APEX 24.2
@@ -68,7 +64,7 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 
 ![image](https://github.com/user-attachments/assets/f2cf6176-0aa2-49d4-9fd2-dd19e4d488c6)
 
-## Directory structure
+### Directory structure
 Archives are unzipped to folder APEXOTA:
 
 ![image](https://github.com/user-attachments/assets/b0af9663-2a3a-441d-9b3a-f314747f9934)
@@ -87,7 +83,7 @@ Archives are unzipped to folder APEXOTA:
         C:\app\Administrator\product\23ai\dbhomeFree\bin
         ```
 
-2. Change password policy
+3. Change password policy
 - Start SQL*Plus
 <pre>
 c:\APEXOTA\apex>sqlplus / as sysdba
@@ -255,11 +251,12 @@ C:\APEXOTA\tomcat11\webapps
 
 C:\APEXOTA\ords\bin>
 
-
 ```
 
 ## Part 3 - Configuration
+
 ### Tomcat 9
+
 1. Create new Tomcat service 
 ```
 CD C:\APEXOTA\tomcat9\bin
@@ -291,7 +288,7 @@ The service 'tomcat9' has been installed.
         </Host>
     ```
 
-   - Start tomcat9 services
+3. Start tomcat9 services
 ```
 C:\APEXOTA\tomcat9\bin>net start tomcat9
 The Apache Tomcat 9.0 tomcat9 service is starting.
@@ -301,26 +298,27 @@ The Apache Tomcat 9.0 tomcat9 service was started successfully.
   - Open any browser to `http://localhost:8080/apex`
   - It will go to the landing page for using the first time.  Enter `FREEPDB1` in Oracle APEX box and click **Go**
 
-![image.png](/.attachments/image-9bbe3163-120b-4757-90b1-594be52b8b44.png)
+![image](https://github.com/user-attachments/assets/fddaa039-061e-444a-90af-e35732988d9b)
 
-- In the login page, use this info to sign in
+
+4. In the login page, use this info to sign in
 
 ```
 WORKSPACE = INTERNAL
 USERNAME = admin
 PASSWORD = Welcome!23
 ```
-![image.png](/.attachments/image-0f41207d-8df8-45c9-90a1-5a7a62ef15b9.png)
-
+![image](https://github.com/user-attachments/assets/19bb8ae7-a599-467a-82d3-30e662fdf879)
 
 - Make sure everything looks fine.  Then stop the Tomcat 9 service.
+
 ```
 C:\APEXOTA\tomcat9\bin>net stop tomcat9
 The Apache Tomcat 9.0 tomcat9 service is stopping.
 The Apache Tomcat 9.0 tomcat9 service was stopped successfully.
 ```
 
-- Remove or comment out the Context docBase in step 4.2. The static file serving will be handled by Apache in the next part.
+- Remove or comment out the Context docBase in step 2. The static file serving will be handled by Apache in the next part.
 
 ### Configure Apache 2.4
 

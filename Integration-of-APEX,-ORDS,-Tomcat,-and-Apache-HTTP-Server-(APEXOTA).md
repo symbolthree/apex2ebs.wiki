@@ -5,7 +5,7 @@ The actual power of APEX is that it can integrate with other applications easily
 
 <br/>
 
-## Preparation
+## Part 1: Preparation
 
 - The following instructions can be applied in Windows or Linux OS. For demonstration purpose this setup is applied to a Windows 11 environment.
 
@@ -54,7 +54,6 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 - OpenJDK11U-jre_x64_windows_hotspot_11.0.26_4.zip
 - Unzip the file to `C:\APEXOTA`.  Rename the folder `jdk-11.0.26+4-jre` to `JRE11`.
 
-
 <br/>
 
 ## Summary
@@ -70,9 +69,12 @@ https://www.apachelounge.com/download/VS17/modules/mod_jk-1.2.50-win64-VS17.zip
 ![image](https://github.com/user-attachments/assets/f2cf6176-0aa2-49d4-9fd2-dd19e4d488c6)
 
 ## Directory structure
+Archives are unzipped to folder APEXOTA:
+
+![image](https://github.com/user-attachments/assets/b0af9663-2a3a-441d-9b3a-f314747f9934)
 
 
-## Installation
+## Part2: Installation
 
 1. Install Oracle 23ai
     - Install it using all default options.  Set the SYS / SYSTEM / PDBADMIN password to `Welcome1`.
@@ -107,12 +109,12 @@ ALTER PROFILE DEFAULT LIMIT FAILED_LOGIN_ATTEMPTS UNLIMITED;
 
 </pre>
 
-3. Install Latest APEX
+4. Install Latest APEX
 
 (Still under FREEPDB1 from Step 2)
-```
+
+    ```
 SQL> @apexins.sql SYSAUX SYSAUX TEMP /i/    
-...
 ...
 ...
 ...
@@ -136,9 +138,9 @@ timing for: Complete Installation
 Elapsed:    7.90
 
 SYS>
-```
+    ```
 
-- Unlock DB user accounts
+5. Unlock DB user accounts
     ```
         SQL> alter user APEX_PUBLIC_USER account unlock;
 
@@ -175,7 +177,7 @@ SYS>
         SQL>
    ```
 
-4. Setup ORDS config file in `C:\APEXOTA\ords\bin` (22.4):
+6. Setup ORDS config file in `C:\APEXOTA\ords\bin` (22.4):
 ```
 C:\APEXOTA\ords\bin>ords.exe install
 
@@ -271,8 +273,8 @@ Using JVM:              "C:\APEXOTA\jre17\bin\server\jvm.dll"
 The service 'tomcat9' has been installed.
 ```
 
-4. Modify or add the Connector block in Tomcat `server.xml` in `C:\APEXOTA\tomcat11`:
-   1. Uncomment the redirect port and change to:
+2. Modify or add the Connector block in Tomcat `server.xml` in `C:\APEXOTA\tomcat11`:
+   - Uncomment the redirect port and change to:
     <pre>
     &lt;Connector protocol="AJP/1.3"
                address="<span class="bold-red">127.0.0.1</span>"
@@ -281,7 +283,7 @@ The service 'tomcat9' has been installed.
                redirectPort="8443" /&gt;
     </pre>
 
-   2. Edit `server.xml` to add Context docBase for the APEX static file url alias:
+   - Edit `server.xml` to add Context docBase for the APEX static file url alias:
     ```
         <Host name="localhost"  appBase="webapps" unpackWARs="true" autoDeploy="true">
         ...
@@ -289,16 +291,15 @@ The service 'tomcat9' has been installed.
         </Host>
     ```
 
-5. 
--  Start tomcat9 services
+   - Start tomcat9 services
 ```
 C:\APEXOTA\tomcat9\bin>net start tomcat9
 The Apache Tomcat 9.0 tomcat9 service is starting.
 The Apache Tomcat 9.0 tomcat9 service was started successfully.
 ```
 
-- Open any browser to `http://localhost:8080/apex`
-- It will go to the landing page for using the first time.  Enter `FREEPDB1` in Oracle APEX box and click **Go**
+  - Open any browser to `http://localhost:8080/apex`
+  - It will go to the landing page for using the first time.  Enter `FREEPDB1` in Oracle APEX box and click **Go**
 
 ![image.png](/.attachments/image-9bbe3163-120b-4757-90b1-594be52b8b44.png)
 

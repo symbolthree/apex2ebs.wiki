@@ -1,5 +1,3 @@
-# Install APEX2EBS
-
 ## Add TNS entries
  
 - Edit `C:\app\Administrator\product\18.0.0\dbhomeXE\NETWORK\ADMIN\tnsnames.ora` and add another entry for PDB:

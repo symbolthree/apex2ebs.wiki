@@ -12,9 +12,10 @@
       )
     ``` 
 
-- add another TNS entry for the EBS database.  Make sure no problem to connect it using APPS.  
+- add another TNS entry for the EBS database.  Make sure you can connect to the DB using user APPS.
 
-## Create database user
+## Create database user `APEX2EBS`.  This user will be used for the workspace schema.
+ 
 - Using SYS to start SQL*Plus
 ```sql
 sqlplus / as sysdba
@@ -34,26 +35,27 @@ sqlplus APEX2EBS/APEX2EBS@FREEPDB1
 @5-APEX2EBS_PKG.pkb
 Warning: Package Body created with compilation errors.
 ```
-- this error is expected since the database link is not created yet.  
+- This error is expected since the database link is not created yet. It will be created on-the-fly using setup.
 
 ## Create APEX2EBS workspace
-- Log on to APEX using Workspace `INTERNAL`, user `ADMIN`
+- Log on to APEX using Workspace `INTERNAL`, user `ADMIN`.
 
 - Create `Create Workspace`
-    - Workspace name = APEX2EBS 
+    - Workspace name = `APEX2EBS` 
     - (Leave other blank) -> (Next)
     - Re-use Existing schema = Yes
-    - Schema Name = APEX2EBS -> (Next)
+    - Schema Name = `APEX2EBS` -> (Next)
     - Administrator User `APEXADMIN`, password `Temp1234`, any valid Email -> (Next) -> (Create Workspace)
     
 - Logout and Log on again, using Workspace `APEX2EBS` and user `APEXADMIN`.  You will be asked to set a new password.
 
 - App Builder -> Import. 
-![image.png](/.attachments/image-b6dd8997-84d9-41d4-a336-5b0cf9603a9a.png)
+![image](https://github.com/user-attachments/assets/3f17033d-948a-4488-b0d0-8c9c66fc6fc2)
 
 - Drag and drop `7-APEX2EBS_CORE.sql` -> keep all default options (Next) -> keep all default options (Next) -> (Install Application) -> (Run Application)
 
-![image.png](/.attachments/image-b7408cc5-9926-492f-a0fa-28cc014a4711.png)
+![image](https://github.com/user-attachments/assets/8c5ff7d0-e44f-46f0-aa2d-c93eb158802b)
+
 - Use TNS Entry = Yes, Network Alias = (EBS Database TNS Name), Schema password = (APPS password) -> (Create DB Link and Configuration) -> (Login Page)
 
 - Use any EBS user which has `System Administrator` responsbililty. Select this responsibility.

@@ -9,7 +9,7 @@ Years later Oracle provided a [reference](https://support.oracle.com/epmos/faces
 In 2024, Oracle provided an upgraded package for this integration, working for EBS 12.2:
 [Enhanced Integration with EBS 12.2 and APEX Now Available](https://blogs.oracle.com/ebstech/post/enhanced-integration-with-ebs-122-and-apex-now-available)
 
-Comparing with the solution provided from Oracle, I still believe this framework is easier to deploy and configure. Using the [APEXOTA](https://github.com/symbolthree/apex2ebs/wiki/Integration-of-APEX,-ORDS,-Tomcat,-and-Apache-HTTP-Server-(APEXOTA)-%E2%80%90-PART-1)  architecture gives even more flexibility to integrate with other technologies.
+Comparing with the solution provided from Oracle, I still believe this framework is easier to deploy and configure. Using the [APEXOTA](https://symbolthree.github.io/tech-doc/apexota/part01.html) architecture gives even more flexibility to integrate with other technologies.
 
 ## Features
 
@@ -19,3 +19,6 @@ Comparing with the solution provided from Oracle, I still believe this framework
 - Enforce security with EBS authentication and built-in page authorization
 - Combining with the sophistication of APEX technologies, developers can create reports or Form-like application for EBS users easily. Hosting APEX with 
 Apache / Tomcat / ORDS (Oracle REST Data Services) can even create more powerful and scalable application for enterprise use.
+
+The document is moved to [https://symbolthree.github.io/tech-doc/apex-ebs/TOC.html](https://symbolthree.github.io/tech-doc/apex-ebs/TOC.html)
+

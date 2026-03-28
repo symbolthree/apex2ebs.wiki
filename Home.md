@@ -20,7 +20,5 @@ Comparing with the solution provided from Oracle, I still believe this framework
 - Combining with the sophistication of APEX technologies, developers can create reports or Form-like application for EBS users easily. Hosting APEX with 
 Apache / Tomcat / ORDS (Oracle REST Data Services) can even create more powerful and scalable application for enterprise use.
 
->[!IMPORTANT]
-
-> The document is moved to [here](https://symbolthree.github.io/tech-doc/apex-ebs/TOC.html).
+### The document is moved to [here](https://symbolthree.github.io/tech-doc/apex-ebs/TOC.html).
 

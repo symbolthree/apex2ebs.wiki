@@ -1,4 +1,4 @@
-# APEX2EBS
+# APEX2EBS Framework
 
 ## Background
 
@@ -21,3 +21,4 @@ Comparing with the solution provided from Oracle, I still believe this framework
 Apache / Tomcat / ORDS (Oracle REST Data Services) can even create more powerful and scalable application for enterprise use.
 
 
+https://github.com/symbolthree/apex2ebs/wiki/_new

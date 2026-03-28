@@ -19,6 +19,3 @@ Comparing with the solution provided from Oracle, I still believe this framework
 - Enforce security with EBS authentication and built-in page authorization
 - Combining with the sophistication of APEX technologies, developers can create reports or Form-like application for EBS users easily. Hosting APEX with 
 Apache / Tomcat / ORDS (Oracle REST Data Services) can even create more powerful and scalable application for enterprise use.
-
-
-https://github.com/symbolthree/apex2ebs/wiki/_new
